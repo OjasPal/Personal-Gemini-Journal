@@ -20,6 +20,7 @@
 - [Security Architecture](#security-architecture)
 - [Tech Stack](#tech-stack)
 - [System Architecture](#system-architecture)
+- [API Endpoints](#api-endpoints)
 - [Deployment](#deployment)
 - [Local Development Setup](#local-development-setup)
 - [Firestore Security Rules](#firestore-security-rules)
@@ -189,6 +190,25 @@ sequenceDiagram
     Backend-->>Frontend: 201 Created (entry + AI summary)
     Frontend-->>Browser: Render sanitized Markdown response
 ```
+
+---
+
+## API Endpoints
+
+The Express backend ([`backend/server.js`](backend/server.js)) exposes **9 authenticated `/api/journal*` endpoints** plus **1 public `/health` endpoint** (**10 routes total**):
+
+| Method | Path | Auth | Purpose |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/health` | Public (None) | Cloud Run container health probe (`{ status: "healthy" }`). |
+| `POST` | `/api/journal` | Firebase ID Token (`Bearer`, `checkRevoked=true`) | Create a journal entry, retrieve semantic & chronological context, generate a Gemini companion reply, and store the entry + `gemini-embedding-001` vector. |
+| `GET` | `/api/journal` | Firebase ID Token (`Bearer`, `checkRevoked=true`) | Fetch the authenticated user's most recent journal entries (up to 50, ordered newest-first). |
+| `PATCH` | `/api/journal/:entryId` | Firebase ID Token (`Bearer`, `checkRevoked=true`) | Edit an existing journal entry, regenerate the Gemini AI companion reply, and update its linked semantic memory vector. |
+| `DELETE` | `/api/journal/:entryId` | Firebase ID Token (`Bearer`, `checkRevoked=true`) | Delete a specific journal entry by ID along with its linked semantic memory vector(s). |
+| `GET` | `/api/journal/export` | Firebase ID Token (`Bearer`, `checkRevoked=true`) | Export the user's complete, uncapped journal history in chronological order. |
+| `GET` | `/api/journal/memories` | Firebase ID Token (`Bearer`, `checkRevoked=true`) | List up to 50 indexed semantic memory records (`content`, `sourceEntryId`, `createdAt`, `hasVector`) for the user. |
+| `DELETE` | `/api/journal/all` | Firebase ID Token (`Bearer`, `checkRevoked=true`) | Permanently delete all journal entries and semantic memory vectors under `/users/{uid}` (Privacy Center full data wipe). |
+| `POST` | `/api/journal/backfill-memories` | Firebase ID Token (`Bearer`, `checkRevoked=true`) | Backfill semantic memory embeddings for up to 25 existing journal entries per call that lack memory vectors. |
+| `POST` | `/api/journal/ask` | Firebase ID Token (`Bearer`, `checkRevoked=true`) | Answer natural-language questions ("Ask My Journal") using top-K (`k=5`) hybrid cosine + lexical retrieval over `/users/{uid}/memories`. |
 
 ---
 
