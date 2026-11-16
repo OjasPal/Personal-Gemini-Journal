@@ -13,6 +13,7 @@
 ## Table of Contents
 
 - [Overview](#overview)
+- [Screenshots](#screenshots)
 - [Phase 1 — The AI Studio Security Constitution](#phase-1--the-ai-studio-security-constitution)
 - [Phase 2 — Core Requirements](#phase-2--core-requirements)
 - [Phase 3 — Feature Enhancements](#phase-3--feature-enhancements)
@@ -31,6 +32,18 @@
 Most AI-generated apps look great in a demo and fall apart in production — hardcoded keys, no auth boundaries, shared databases with zero isolation. This project starts from the opposite direction: **Google AI Studio was configured with a strict security constitution *before* a single line of application code was written**, and every subsequent feature was generated, reviewed, and hardened against that same constitution.
 
 The result is a full-featured, multi-tenant journaling app where users sign in with Google, write and brainstorm with Gemini, get a continuity-aware AI companion that remembers their journal history, and have complete control over their own isolated data — all running on a production-grade, least-privilege cloud architecture.
+
+---
+
+## Screenshots
+
+| Journal Entry & AI Companion Reply | Ask My Journal (Semantic Search) |
+| :---: | :---: |
+| ![Journal entry and AI companion reply](docs/screenshots/journal-entry-ai-reply.png) | ![Ask My Journal semantic search](docs/screenshots/ask-my-journal-search.png) |
+| Continuity-aware journaling with Gemini 2.5 Flash | Grounded RAG search over isolated `/users/{uid}/memories` vectors |
+| **Privacy Center** | **Dark & Light Theme** |
+| ![Privacy Center](docs/screenshots/privacy-center.png) | ![Dark and light theme view](docs/screenshots/dark-light-theme.png) |
+| Self-service full journal export and complete data wipe | High-contrast dark and light theme toggle |
 
 ---
 
