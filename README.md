@@ -164,21 +164,30 @@ A full Vite + React + Tailwind + Framer Motion rebuild replacing the original si
 
 ## System Architecture
 
-```
-Browser (React + Firebase Auth SDK)
-   │  Firebase ID Token
-   ▼
-Cloud Run — Frontend Service (static Vite build)
-   │
-   ▼  fetch() with Authorization: Bearer <token>
-Cloud Run — Backend Service (Express, dedicated least-privilege service account)
-   │  1. verifyIdToken(token, checkRevoked=true) → uid
-   │  2. Fetch Gemini API key from Secret Manager (TTL-cached)
-   │  3. Retrieve recent entries + relevant memories (isolated to uid)
-   │  4. Build injection-hardened prompt → call Gemini
-   │  5. Persist entry + memory vector under /users/{uid}/...
-   ▼
-Cloud Firestore (isolated per-user subcollections)
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Browser as Browser (React + Firebase Auth SDK)
+    participant Frontend as Cloud Run Frontend (Static Vite Build)
+    participant Backend as Cloud Run Backend (Express + Least-Privilege SA)
+    participant FirebaseAuth as Firebase Auth Admin
+    participant SecretMgr as Cloud Secret Manager
+    participant Firestore as Cloud Firestore (/users/{uid})
+    participant Gemini as Gemini API
+
+    Browser->>Frontend: Sign in with Google & obtain Firebase ID Token
+    Frontend->>Backend: fetch() with Authorization: Bearer idToken
+    Backend->>FirebaseAuth: verifyIdToken(token, checkRevoked=true)
+    FirebaseAuth-->>Backend: Verified uid
+    Backend->>SecretMgr: Fetch gemini-api-key (1h in-memory TTL cache)
+    SecretMgr-->>Backend: Gemini API key
+    Backend->>Firestore: Read recent entries & memories under /users/{uid}
+    Firestore-->>Backend: Isolated historical context
+    Backend->>Gemini: Send XML-bounded injection-hardened prompt
+    Gemini-->>Backend: Companion reply + gemini-embedding-001 vector
+    Backend->>Firestore: Persist entry & memory vector under /users/{uid}/...
+    Backend-->>Frontend: 201 Created (entry + AI summary)
+    Frontend-->>Browser: Render sanitized Markdown response
 ```
 
 ---
