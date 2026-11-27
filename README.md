@@ -38,13 +38,13 @@ The result is a full-featured, multi-tenant journaling app where users sign in w
 
 ## Screenshots
 
-| Journal Entry & AI Companion Reply | Ask My Journal (Semantic Search) |
+| Journal Entry & AI Companion Reply | Vector Embeddings |
 | :---: | :---: |
-| ![Journal entry and AI companion reply](docs/screenshots/journal-entry-ai-reply.png) | ![Ask My Journal semantic search](docs/screenshots/ask-my-journal-search.png) |
-| Continuity-aware journaling with Gemini 2.5 Flash | Grounded RAG search over isolated `/users/{uid}/memories` vectors |
-| **Privacy Center** | **Dark & Light Theme** |
-| ![Privacy Center](docs/screenshots/privacy-center.png) | ![Dark and light theme view](docs/screenshots/dark-light-theme.png) |
-| Self-service full journal export and complete data wipe | High-contrast dark and light theme toggle |
+| ![Journal entry and AI companion reply](docs/screenshots/journal-entry-ai-reply.png) | ![Journal memory vector embeddings](docs/screenshots/vector-embeddings.png) |
+| Continuity-aware journaling with Gemini 2.5 Flash | Stored memory vectors used for semantic retrieval |
+| **Ask My Journal (Semantic Search)** | **Privacy Center** |
+| ![Ask My Journal semantic search](docs/screenshots/ask-my-journal-search.png) | ![Privacy Center](docs/screenshots/privacy-center.png) |
+| Grounded search over isolated journal memories | Self-service journal export and data deletion |
 
 ---
 
